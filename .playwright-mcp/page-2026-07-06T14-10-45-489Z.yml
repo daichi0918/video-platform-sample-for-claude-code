@@ -1,0 +1,17 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "動画講座プラットフォーム" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e6]: 動画講座プラットフォーム
+      - navigation [ref=f3e7]:
+        - button "ログイン" [ref=f3e9] [cursor=pointer]
+  - main [ref=f3e10]:
+    - generic [ref=f3e12]:
+      - paragraph [ref=f3e13]: サインイン
+      - heading "ログイン" [level=1] [ref=f3e14]
+      - paragraph [ref=f3e15]: Google アカウントでログインしてください。ログインは Google のみに対応しています。
+      - button "Google でログイン" [ref=f3e18] [cursor=pointer]:
+        - img [ref=f3e19]
+        - text: Google でログイン
+      - paragraph [ref=f3e24]: 買い切り動画講座プラットフォーム

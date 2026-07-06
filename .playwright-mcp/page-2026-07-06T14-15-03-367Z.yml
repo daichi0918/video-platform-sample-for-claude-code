@@ -1,0 +1,28 @@
+- generic [active] [ref=f18e1]:
+  - banner [ref=f18e2]:
+    - generic [ref=f18e3]:
+      - link "動画講座プラットフォーム" [ref=f18e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f18e6]: 動画講座プラットフォーム
+      - navigation [ref=f18e7]:
+        - button "ログイン" [ref=f18e9] [cursor=pointer]
+  - main [ref=f18e10]:
+    - generic [ref=f18e12]:
+      - generic [ref=f18e13]:
+        - paragraph [ref=f18e14]: 買い切り / 恒久視聴
+        - heading "買い切りで、ずっと学べる動画講座。" [level=1] [ref=f18e15]
+        - paragraph [ref=f18e16]: 一度購入すれば恒久的に視聴できる動画講座プラットフォームです。まずは無料プレビューで内容を確認できます。
+        - generic [ref=f18e17]:
+          - generic [ref=f18e19]: はじめる
+          - generic [ref=f18e20]:
+            - heading "学習を始めましょう" [level=2] [ref=f18e21]
+            - paragraph [ref=f18e22]: Google アカウントでログインして、学習を始めましょう。
+            - button "Google でログイン" [ref=f18e25] [cursor=pointer]:
+              - img [ref=f18e26]
+              - text: Google でログイン
+      - complementary [ref=f18e31]:
+        - generic [ref=f18e32]:
+          - generic [ref=f18e34]: 無料プレビュー
+          - generic [ref=f18e36]:
+            - generic [ref=f18e37]: 00:00
+            - generic [ref=f18e40]: 12:40

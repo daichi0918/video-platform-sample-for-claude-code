@@ -1,0 +1,20 @@
+- generic [active] [ref=f15e1]:
+  - banner [ref=f15e2]:
+    - generic [ref=f15e3]:
+      - link "動画講座プラットフォーム" [ref=f15e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f15e6]: 動画講座プラットフォーム
+      - navigation [ref=f15e7]:
+        - link "管理画面" [ref=f15e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f15e9]: 管理画面
+        - generic [ref=f15e12]: Admin User
+        - button "ログアウト" [ref=f15e13] [cursor=pointer]
+  - main [ref=f15e14]:
+    - generic [ref=f15e16]:
+      - generic: "403"
+      - paragraph [ref=f15e17]: アクセス制限 · 403
+      - heading "権限がありません" [level=1] [ref=f15e18]
+      - paragraph [ref=f15e19]: このページは管理者（admin）のみがアクセスできます。あなたのアカウントには管理者権限がありません。
+      - link "トップへ戻る" [ref=f15e21] [cursor=pointer]:
+        - /url: /

@@ -1,0 +1,31 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - link "動画講座プラットフォーム" [ref=f7e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f7e6]: 動画講座プラットフォーム
+      - navigation [ref=f7e7]:
+        - generic [ref=f7e10]: Normal User
+        - button "ログアウト" [ref=f7e11] [cursor=pointer]
+  - main [ref=f7e12]:
+    - generic [ref=f7e14]:
+      - generic [ref=f7e15]:
+        - paragraph [ref=f7e16]: 買い切り / 恒久視聴
+        - heading "買い切りで、ずっと学べる動画講座。" [level=1] [ref=f7e17]
+        - paragraph [ref=f7e18]: 一度購入すれば恒久的に視聴できる動画講座プラットフォームです。まずは無料プレビューで内容を確認できます。
+        - generic [ref=f7e19]:
+          - generic [ref=f7e20]:
+            - generic [ref=f7e21]: アカウント
+            - generic [ref=f7e22]: user
+          - generic [ref=f7e23]:
+            - heading "ようこそ、Normal User さん" [level=2] [ref=f7e24]
+            - paragraph [ref=f7e25]:
+              - text: "現在ログイン中です（ロール:"
+              - strong [ref=f7e26]: user
+              - text: ）。 講座の閲覧・購入ができます。
+      - complementary [ref=f7e27]:
+        - generic [ref=f7e28]:
+          - generic [ref=f7e30]: 無料プレビュー
+          - generic [ref=f7e32]:
+            - generic [ref=f7e33]: 00:00
+            - generic [ref=f7e36]: 12:40

@@ -1,0 +1,32 @@
+- generic [active] [ref=f14e1]:
+  - banner [ref=f14e2]:
+    - generic [ref=f14e3]:
+      - link "動画講座プラットフォーム" [ref=f14e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f14e6]: 動画講座プラットフォーム
+      - navigation [ref=f14e7]:
+        - link "管理画面" [ref=f14e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f14e9]: 管理画面
+        - generic [ref=f14e12]: Admin User
+        - button "ログアウト" [ref=f14e13] [cursor=pointer]
+  - main [ref=f14e14]:
+    - generic [ref=f14e15]:
+      - generic [ref=f14e16]:
+        - paragraph [ref=f14e17]: 管理画面
+        - heading "管理ダッシュボード" [level=1] [ref=f14e18]
+        - paragraph [ref=f14e19]: 管理者としてログイン中です（Admin User）。ここから講座の管理を行います。
+      - generic [ref=f14e20]:
+        - generic [ref=f14e21]:
+          - heading "このスプリントの範囲" [level=2] [ref=f14e22]
+          - paragraph [ref=f14e23]: Sprint 1 では認証と管理画面の保護までを実装しています。コース・セクション・レッスンの管理機能は次のスプリントで追加されます。
+          - generic [ref=f14e24]:
+            - generic [ref=f14e26]: "01"
+            - generic [ref=f14e30]: "02"
+            - generic [ref=f14e34]: "03"
+        - complementary [ref=f14e37]:
+          - heading "ステータス" [level=2] [ref=f14e38]
+          - paragraph [ref=f14e39]: 認証と管理画面の保護は有効です。次のスプリントで講座管理を追加します。
+          - generic [ref=f14e40]:
+            - generic [ref=f14e42]: —
+            - generic [ref=f14e45]: —

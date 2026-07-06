@@ -1,0 +1,35 @@
+- generic [ref=f11e1]:
+  - banner [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - link "動画講座プラットフォーム" [ref=f11e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f11e6]: 動画講座プラットフォーム
+      - navigation [ref=f11e7]:
+        - link "管理画面" [active] [ref=f11e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f11e9]: 管理画面
+        - generic [ref=f11e12]: Admin User
+        - button "ログアウト" [ref=f11e13] [cursor=pointer]
+  - main [ref=f11e14]:
+    - generic [ref=f11e49]:
+      - generic [ref=f11e50]:
+        - paragraph [ref=f11e51]: 管理画面
+        - heading "管理ダッシュボード" [level=1] [ref=f11e52]
+        - paragraph [ref=f11e53]: 管理者としてログイン中です（Admin User）。ここから講座の管理を行います。
+      - generic [ref=f11e54]:
+        - generic [ref=f11e55]:
+          - heading "このスプリントの範囲" [level=2] [ref=f11e56]
+          - paragraph [ref=f11e57]: Sprint 1 では認証と管理画面の保護までを実装しています。コース・セクション・レッスンの管理機能は次のスプリントで追加されます。
+          - generic [ref=f11e58]:
+            - generic [ref=f11e60]: "01"
+            - generic [ref=f11e64]: "02"
+            - generic [ref=f11e68]: "03"
+        - complementary [ref=f11e71]:
+          - heading "ステータス" [level=2] [ref=f11e72]
+          - paragraph [ref=f11e73]: 認証と管理画面の保護は有効です。次のスプリントで講座管理を追加します。
+          - generic [ref=f11e74]:
+            - generic [ref=f11e76]: —
+            - generic [ref=f11e79]: —
+  - button "Open Next.js Dev Tools" [ref=f11e44] [cursor=pointer]:
+    - img [ref=f11e45]
+  - alert [ref=f11e48]

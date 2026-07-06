@@ -1,0 +1,31 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - generic [ref=f9e3]:
+      - link "動画講座プラットフォーム" [ref=f9e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f9e6]: 動画講座プラットフォーム
+      - navigation [ref=f9e7]:
+        - button "ログイン" [ref=f9e48] [cursor=pointer]
+  - main [ref=f9e12]:
+    - generic [ref=f9e14]:
+      - generic [ref=f9e15]:
+        - paragraph [ref=f9e16]: 買い切り / 恒久視聴
+        - heading "買い切りで、ずっと学べる動画講座。" [level=1] [ref=f9e17]
+        - paragraph [ref=f9e18]: 一度購入すれば恒久的に視聴できる動画講座プラットフォームです。まずは無料プレビューで内容を確認できます。
+        - generic [ref=f9e19]:
+          - generic [ref=f9e21]: はじめる
+          - generic [ref=f9e23]:
+            - heading "学習を始めましょう" [level=2] [ref=f9e49]
+            - paragraph [ref=f9e25]: Google アカウントでログインして、学習を始めましょう。
+            - button "Google でログイン" [ref=f9e52] [cursor=pointer]:
+              - img [ref=f9e53]
+              - text: Google でログイン
+      - complementary [ref=f9e27]:
+        - generic [ref=f9e28]:
+          - generic [ref=f9e30]: 無料プレビュー
+          - generic [ref=f9e32]:
+            - generic [ref=f9e33]: 00:00
+            - generic [ref=f9e36]: 12:40
+  - button "Open Next.js Dev Tools" [ref=f9e42] [cursor=pointer]:
+    - img [ref=f9e43]
+  - alert [ref=f9e46]
