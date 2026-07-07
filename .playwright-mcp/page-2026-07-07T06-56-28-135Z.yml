@@ -1,0 +1,70 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - link "動画講座プラットフォーム" [ref=f5e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f5e6]: 動画講座プラットフォーム
+      - navigation [ref=f5e7]:
+        - link "講座一覧" [ref=f5e8] [cursor=pointer]:
+          - /url: /courses
+        - link "管理画面" [ref=f5e9] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f5e10]: 管理画面
+        - generic [ref=f5e13]: Admin User
+        - button "ログアウト" [ref=f5e14] [cursor=pointer]
+  - main [ref=f5e15]:
+    - generic [ref=f5e16]:
+      - navigation "パンくず" [ref=f5e17]:
+        - link "講座カタログ" [ref=f5e18] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=f5e19]: /
+        - generic [ref=f5e20]: TypeScript 完全入門 改訂版
+      - generic [ref=f5e21]:
+        - generic [ref=f5e22]:
+          - paragraph [ref=f5e23]: 動画講座
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=f5e24]
+          - paragraph [ref=f5e25]: 2 セクション ・ 2 レッスン ・ 無料プレビュー 1 本
+        - generic [ref=f5e26]:
+          - paragraph [ref=f5e27]: ¥4,500
+          - button "購入する" [ref=f5e29] [cursor=pointer]
+          - paragraph [ref=f5e30]: 買い切り・恒久視聴。まずは無料プレビューで確認できます。
+      - paragraph [ref=f5e31]: 改訂された説明文です。
+      - generic [ref=f5e32]:
+        - region "レッスンプレビュー" [ref=f5e33]:
+          - 'heading "2.2 レッスンA: 開発環境のセットアップ" [level=2] [ref=f5e34]'
+          - generic [ref=f5e35]:
+            - generic [ref=f5e36]: 🔒
+            - paragraph [ref=f5e37]: このレッスンは有料です
+            - paragraph [ref=f5e38]: このレッスンは無料プレビュー対象ではありません。講座を購入すると視聴できます。
+            - paragraph [ref=f5e39]: ¥4,500
+            - button "購入して視聴する" [ref=f5e41] [cursor=pointer]
+        - complementary "カリキュラム" [ref=f5e42]:
+          - generic [ref=f5e43]:
+            - heading "カリキュラム" [level=2] [ref=f5e44]
+            - generic [ref=f5e45]: 2 レッスン
+          - list [ref=f5e46]:
+            - listitem [ref=f5e47]:
+              - paragraph [ref=f5e48]:
+                - generic [ref=f5e49]: "01"
+                - text: "第2章: 応用"
+              - paragraph [ref=f5e50]: レッスンがありません。
+            - listitem [ref=f5e51]:
+              - paragraph [ref=f5e52]:
+                - generic [ref=f5e53]: "02"
+                - text: "第1章: はじめに"
+              - list [ref=f5e54]:
+                - listitem [ref=f5e55]:
+                  - 'link "2.1 レッスンB: 変数と型 無料" [ref=f5e56] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe?lesson=1202eb6e-cf7f-4087-9675-15bccee4dece
+                    - generic [ref=f5e57]: "2.1"
+                    - generic [ref=f5e58]: "レッスンB: 変数と型"
+                    - generic [ref=f5e59]: 無料
+                - listitem [ref=f5e60]:
+                  - 'link "2.2 レッスンA: 開発環境のセットアップ ロック中 有料" [ref=f5e61] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe?lesson=121a7447-8445-4a36-9ff4-61dd3bf227ca
+                    - generic [ref=f5e62]: "2.2"
+                    - generic [ref=f5e63]: "レッスンA: 開発環境のセットアップ"
+                    - generic [ref=f5e64]:
+                      - generic [ref=f5e65]: 🔒
+                      - generic [ref=f5e66]: ロック中
+                      - text: 有料

@@ -33,6 +33,7 @@
   /* Semantic */
   --color-success: #1f8a65;
   --color-error: #cf2d56;
+  --color-warning: #a86e12; /* warm amber for in-progress states (harmonizes with cream) */
 
   /* Radius */
   --radius-xs: 4px;
@@ -876,5 +877,1944 @@ p {
   }
   .forbidden-card__watermark {
     font-size: 88px;
+  }
+}
+
+/* ========================================================================
+ * Sprint 2 — Admin course management (forms, curriculum editor, video upload)
+ *
+ * Concept: "The editorial syllabus, back-of-house". The public site is a warm
+ * magazine; the admin is its typesetting desk. Curriculum reads as a numbered
+ * table of contents — sections are recessed cream chapters (mono index chips),
+ * lessons are crisp white cards on a hairline spine. Orange stays scarce
+ * (primary submit + the free-preview highlight only); everything else is ink,
+ * muted, and hairline. Depth is hairline-only, never shadow.
+ * ==================================================================== */
+
+.page--narrow {
+  max-width: 760px;
+}
+
+/* ---- Masthead variants ---- */
+.admin-masthead--row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.admin-masthead__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  padding-top: 6px; /* optically align the button row with the h1 baseline */
+}
+
+.admin-meta--inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.admin-panel__cta {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-top: var(--space-base);
+}
+
+/* ---- Breadcrumbs (mono trail — an editorial dateline) ---- */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  margin-bottom: var(--space-lg);
+}
+.breadcrumbs a {
+  color: var(--color-muted);
+  transition: color 0.15s ease;
+}
+.breadcrumbs a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumbs span[aria-hidden] {
+  color: var(--color-muted-soft);
+}
+.breadcrumbs span:not([aria-hidden]) {
+  color: var(--color-ink); /* current page — the leaf */
+}
+
+/* ---- Buttons: small + danger variants ---- */
+.button--sm {
+  padding: 8px 13px;
+  font-size: 13px;
+  border-radius: var(--radius-md);
+}
+.button--danger {
+  background-color: var(--color-surface-card);
+  color: var(--color-error);
+  border-color: var(--color-hairline-strong);
+}
+.button--danger:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 6%, transparent);
+  color: var(--color-error);
+}
+/* Ghost = the quiet tertiary action (restart, reload). No frame at rest so it
+   never competes with the solid pills beside it; a soft cream wash on hover. */
+.button--ghost {
+  background-color: transparent;
+  color: var(--color-body);
+  border-color: transparent;
+}
+.button--ghost:hover:not(:disabled) {
+  background-color: var(--color-canvas-soft);
+  border-color: var(--color-hairline);
+  color: var(--color-ink);
+}
+
+/* ---- Chips: one shared mono-pill language (dot + label) ---- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.status-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex: none;
+}
+.status-chip--published {
+  color: var(--color-success);
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-success) 8%, transparent);
+}
+.status-chip--draft {
+  color: var(--color-muted);
+}
+.status-chip--draft::before {
+  background-color: transparent;
+  border: 1px solid var(--color-muted-soft); /* hollow dot = not yet live */
+}
+
+.preview-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+/* Free preview is the public teaser — the one place orange earns a badge. */
+.preview-chip--on {
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+.preview-chip--off {
+  color: var(--color-muted);
+}
+
+/* ---- Empty state (an invitation, not a shrug) ---- */
+.empty-state {
+  background-color: var(--color-surface-card);
+  border: 1px dashed var(--color-hairline-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xxl) var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.empty-state::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--color-hairline-strong);
+  margin-bottom: var(--space-xs);
+}
+.empty-state__title {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin: 0;
+}
+.empty-state .muted {
+  max-width: 42ch;
+}
+.empty-state .button {
+  margin-top: var(--space-sm);
+}
+
+/* ---- Course list: an index of every course, published or draft ---- */
+.course-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.course-list__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-base);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-base) var(--space-lg);
+  transition: border-color 0.15s ease;
+}
+.course-list__item:hover {
+  border-color: var(--color-hairline-strong);
+}
+/* An editorial pointer bar that appears on hover — ink, never orange. */
+.course-list__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-base);
+  bottom: var(--space-base);
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+.course-list__item:hover::before {
+  background-color: var(--color-ink);
+}
+.course-list__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.course-list__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.course-list__title {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+.course-list__title:hover {
+  color: var(--color-primary);
+}
+.course-list__desc {
+  margin: var(--space-xxs) 0 0;
+  font-size: 14px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.course-list__meta {
+  margin: var(--space-xs) 0 0;
+  font-size: 13px;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.course-list__actions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  flex: none;
+}
+
+/* ---- Editor layout: settings rail (left) + working surface (right) ---- */
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+/* The course-info rail stays in view while the curriculum scrolls. The
+   max-height guard keeps the submit button reachable on short viewports. */
+.editor-grid > .panel:first-child {
+  position: sticky;
+  top: calc(64px + var(--space-base));
+  max-height: calc(100dvh - 64px - var(--space-xl));
+  overflow: auto;
+}
+.panel {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-base);
+  padding-bottom: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+.panel__title {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-base);
+}
+.panel__head .panel__title {
+  margin: 0;
+}
+/* Count pill in the panel head ("N セクション"). */
+.panel__head > span {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-canvas-soft);
+  font-size: 11px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ---- Forms (course + inline) ---- */
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.field__required {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  border-radius: var(--radius-xs);
+  line-height: 1.5;
+}
+.field__hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.field__error {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+.input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-ink);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+.textarea {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.5;
+}
+
+.input-affix {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas-soft);
+  overflow: hidden;
+}
+.input-affix:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+.input-affix__prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 13px;
+  border-right: 1px solid var(--color-hairline);
+  background-color: var(--color-surface-strong);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.input-affix__input {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.input-affix__input:focus {
+  box-shadow: none;
+}
+
+/* Publish toggle reads as a distinct settings control, not a stray checkbox. */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 11px 13px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas-soft);
+  font-size: 14px;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.checkbox:hover {
+  border-color: var(--color-ink);
+}
+.checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-primary);
+  flex: none;
+}
+
+.form-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-success);
+}
+.form-success::before {
+  content: "✓";
+  font-weight: 600;
+}
+.course-form__actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+/* Inline add/rename forms */
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+.inline-form__row {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+}
+.inline-form__input {
+  flex: 1;
+  min-width: 0;
+}
+.inline-form__input--sm {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.inline-form__input--md {
+  padding: 9px 12px;
+}
+
+/* ---- Curriculum: a numbered table of contents you can typeset ---- */
+.add-row {
+  margin-bottom: var(--space-lg);
+}
+.add-row--nested {
+  margin: var(--space-base) 0 0;
+  padding-left: var(--space-base); /* line the new-lesson field up with lessons */
+}
+.section-empty,
+.lesson-empty {
+  font-size: 13px;
+  margin: var(--space-xs) 0;
+}
+.lesson-empty {
+  padding-left: var(--space-base);
+}
+.section-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+/* Sections are recessed cream "chapters" so the white lesson cards nest clearly. */
+.section-card {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-canvas-soft);
+}
+.section-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+/* The chapter marker — a mono index chip, the syllabus signature. */
+.section-card__index {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.section-card__rename {
+  flex: 1;
+  min-width: 200px;
+}
+
+.reorder {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  color: var(--color-body);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+.icon-button:hover:not(:disabled) {
+  border-color: var(--color-ink);
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink);
+}
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.icon-button--danger:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 7%, transparent);
+  color: var(--color-error);
+}
+
+/* Lessons hang off a hairline spine that reads as the chapter's contents rule. */
+.lesson-list {
+  list-style: none;
+  margin: var(--space-base) 0 0;
+  padding: 0 0 0 var(--space-base);
+  border-left: 1px solid var(--color-hairline-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.lesson-card {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.lesson-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.lesson-card__index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.lesson-card__rename {
+  flex: 1;
+  min-width: 180px;
+}
+.lesson-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* ---- Stat list (dashboard) — editorial numerals ---- */
+.stat-list {
+  margin: var(--space-sm) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.stat-list__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+.stat-list__row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.stat-list__row dt {
+  margin: 0;
+  font-size: 13px;
+}
+.stat-list__row dd {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Video upload + preview ---- */
+.video-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border-top: 1px solid var(--color-hairline-soft);
+  padding-top: var(--space-sm);
+}
+.video-upload__notice {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  border-left: 2px solid var(--color-hairline-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  line-height: 1.6;
+}
+.video-upload__notice code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-body);
+}
+.video-upload__preview {
+  margin-bottom: var(--space-xxs);
+}
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-upload__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.video-upload__guid {
+  font-size: 11px;
+  color: var(--color-muted-soft);
+  word-break: break-all;
+}
+.video-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.video-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex: none;
+}
+.video-status--empty {
+  color: var(--color-muted);
+}
+.video-status--empty::before {
+  background-color: transparent;
+  border: 1px solid var(--color-muted-soft);
+}
+.video-status--processing {
+  color: var(--color-warning);
+  border-color: color-mix(in srgb, var(--color-warning) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-warning) 7%, transparent);
+}
+.video-status--processing::before {
+  animation: status-pulse 1.3s ease-in-out infinite;
+}
+.video-status--ready {
+  color: var(--color-success);
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-success) 7%, transparent);
+}
+.video-status--error {
+  color: var(--color-error);
+  border-color: color-mix(in srgb, var(--color-error) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-error) 7%, transparent);
+}
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.video-upload__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+/* Native file input dressed as an editorial picker field. */
+.video-upload__file {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 6px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-canvas-soft);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+}
+.video-upload__file::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.video-upload__file::file-selector-button:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-canvas-soft);
+}
+.video-upload__file:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.video-upload__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-strong);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, #ffffff 45%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: progress-shimmer 1.2s linear infinite;
+  transition: width 0.25s ease;
+}
+@keyframes progress-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.progress-label {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+/* ---- Reduced motion (curriculum-editor animations) ---- */
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    animation: none;
+    background-image: none;
+  }
+  .video-status--processing::before {
+    animation: none;
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Release the sticky settings rail once the layout stacks. */
+  .editor-grid > .panel:first-child {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 560px) {
+  .course-list__item {
+    flex-direction: column;
+  }
+  .course-list__actions {
+    width: 100%;
+  }
+  .admin-masthead--row {
+    flex-direction: column;
+  }
+  .admin-masthead__actions {
+    padding-top: 0;
+  }
+  .video-upload__file {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   Sprint 3 — public catalog + course detail
+   ============================================================ */
+
+/* Visually-hidden helper for lock labels announced to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero__cta {
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+/* ---- Catalog ---- */
+.catalog-masthead {
+  margin-bottom: var(--space-xl);
+}
+.catalog-masthead__lead {
+  max-width: 56ch;
+  margin-top: var(--space-xs);
+}
+
+.catalog-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+.catalog-card {
+  display: flex;
+}
+.catalog-card__link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: inherit;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.catalog-card__link:hover {
+  border-color: var(--color-hairline-strong);
+  transform: translateY(-2px);
+}
+/* The thumbnail reads as a paused course video — the player-frame signature at
+   card scale: a warm screen with a fine hairline grid and a play plate. Orange
+   stays scarce; the caret only lights up on hover (one card at a time). */
+.catalog-card__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas-soft);
+  background-image: linear-gradient(
+      to right,
+      var(--color-hairline-soft) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--color-hairline-soft) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center;
+}
+/* The play plate sits behind the caret (::before paints first). */
+.catalog-card__thumb::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
+  background-color: color-mix(in srgb, var(--color-surface-card) 86%, transparent);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.catalog-card__thumb-caret {
+  position: relative;
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--color-muted);
+  transition: border-left-color 0.15s ease;
+}
+.catalog-card__link:hover .catalog-card__thumb::before {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  background-color: var(--color-surface-card);
+}
+.catalog-card__link:hover .catalog-card__thumb-caret {
+  border-left-color: var(--color-primary);
+}
+.catalog-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-base) var(--space-lg) var(--space-lg);
+  flex: 1 1 auto;
+}
+.catalog-card__title {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.catalog-card__desc {
+  margin: 0;
+  font-size: 14px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  flex: 1 1 auto;
+}
+.catalog-card__price {
+  margin: var(--space-sm) 0 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-hairline-soft);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Course detail: masthead + buy box ---- */
+.course-detail__masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+.course-detail__headings {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.course-detail__title {
+  margin: 0 0 var(--space-xs);
+}
+.course-detail__facts {
+  font-size: 12px;
+  margin: 0;
+}
+/* The buy box is the page's decision point — a white "price ticket" pulled a
+   notch forward of the cream with a stronger hairline, larger price, and the one
+   orange CTA. */
+.course-detail__buybox {
+  flex: 0 0 auto;
+  width: min(280px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+.price-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.course-detail__buybox .price-tag {
+  font-size: 30px;
+}
+.price-tag--sm {
+  font-size: 18px;
+}
+.button--block {
+  width: 100%;
+}
+.course-detail__owned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-success) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-success) 8%, transparent);
+  color: var(--color-success);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.course-detail__owned::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex: none;
+}
+.course-detail__buynote {
+  margin: var(--space-xxs) 0 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-hairline-soft);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.course-detail__desc {
+  margin: var(--space-lg) 0 0;
+  max-width: 68ch;
+  color: var(--color-body);
+  white-space: pre-wrap;
+}
+
+/* ---- Course detail: player + curriculum layout ---- */
+.course-detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+
+.lesson-player {
+  min-width: 0;
+}
+.lesson-player__title {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-base);
+}
+
+/* Both empty states share the player-screen texture from the home hero — a warm
+   pane with a fine hairline grid — so an un-played lesson still reads as "a video
+   that hasn't started" rather than a blank card. */
+.lesson-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  aspect-ratio: 16 / 9;
+  justify-content: center;
+  padding: var(--space-xl);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-canvas-soft);
+  background-image: linear-gradient(
+      to right,
+      var(--color-hairline-soft) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--color-hairline-soft) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+.lesson-state__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.lesson-state .muted {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 14px;
+}
+.lesson-state__badge {
+  align-self: flex-start;
+}
+/* Locked = recessed and provisional: a dashed frame signals "not available yet". */
+.lesson-state--locked {
+  border-style: dashed;
+}
+.lesson-state--locked .price-tag {
+  margin-top: var(--space-xs);
+}
+
+/* A hairline padlock medallion drawn in pure CSS — replaces the cartoon 🔒 glyph
+   so the locked state stays in the editorial monochrome voice. The emoji text is
+   collapsed (font-size:0) but its aria-hidden role and the sibling .sr-only label
+   are untouched. */
+.lesson-state__lock {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  font-size: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-surface-card);
+  color: var(--color-muted);
+}
+.lesson-state__lock::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 13px;
+  height: 10px;
+  transform: translateX(-50%);
+  border: 1.6px solid currentColor;
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+}
+.lesson-state__lock::after {
+  content: "";
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  width: 22px;
+  height: 16px;
+  transform: translateX(-50%);
+  border: 1.6px solid currentColor;
+  border-radius: 3px;
+  background-color: var(--color-surface-card);
+}
+
+/* ---- Curriculum (目次) ---- */
+.curriculum {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+.curriculum__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-base);
+  padding-bottom: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+.curriculum__title {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0;
+}
+.curriculum__empty {
+  margin: 0;
+  font-size: 14px;
+}
+.curriculum__sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.curriculum__section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-xs);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.curriculum__section-index {
+  font-size: 11px;
+  color: var(--color-muted-soft);
+}
+.curriculum__section-empty {
+  margin: 0 0 0 var(--space-sm);
+  font-size: 13px;
+}
+.curriculum__lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.curriculum__lesson {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  color: var(--color-body);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.curriculum__lesson:hover {
+  background-color: var(--color-canvas-soft);
+}
+/* Active = the lesson currently in the player. An ink pointer bar (the house
+   marker, shared with the admin course list) makes the selection unmistakable
+   without spending orange. */
+.curriculum__lesson--active {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink);
+}
+.curriculum__lesson--active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--color-ink);
+}
+.curriculum__lesson--active .curriculum__lesson-title {
+  font-weight: 500;
+}
+.curriculum__lesson-index {
+  font-size: 11px;
+  color: var(--color-muted-soft);
+  flex: none;
+  min-width: 28px;
+}
+.curriculum__lesson-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+}
+.curriculum__lesson-flag {
+  flex: none;
+}
+
+.lock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-canvas-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+/* Tiny hairline padlock, drawn in CSS in place of the 🔒 glyph (font collapsed).
+   The aria-hidden span and its sibling .sr-only "ロック中" label are preserved. */
+.lock-chip > span[aria-hidden="true"] {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 11px;
+  font-size: 0;
+  flex: none;
+}
+.lock-chip > span[aria-hidden="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 4px;
+  transform: translateX(-50%);
+  border: 1.3px solid currentColor;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+.lock-chip > span[aria-hidden="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 7px;
+  transform: translateX(-50%);
+  border: 1.3px solid currentColor;
+  border-radius: 1.5px;
+  background-color: var(--color-canvas-soft);
+}
+
+/* ---- Purchase panel (checkout confirm / owned / complete states) ---- */
+.purchase-panel {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+/* The course title on a checkout panel is a caption to the decision, not a hero —
+   it steps down from the page h1 so the price (and later the outcome) can lead. */
+.purchase-panel__title {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+/* A calm reassurance callout by default (neutral hairline). Per-state tones —
+   green "granted", amber "in progress" — are layered on in the Sprint 4 block
+   below so each outcome speaks in its own voice. */
+.purchase-panel__notice {
+  margin: var(--space-sm) 0 0;
+  padding: var(--space-sm) var(--space-base);
+  border: 1px solid var(--color-hairline);
+  border-left: 2px solid var(--color-hairline-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-canvas-soft);
+  color: var(--color-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.purchase-panel__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 900px) {
+  .course-detail__layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .course-detail__masthead {
+    flex-direction: column;
+  }
+  .course-detail__buybox {
+    width: 100%;
+  }
+  .purchase-panel__actions .button {
+    width: 100%;
+  }
+}
+
+/* ========================================================================
+ * Sprint 4 — Purchase flow (Stripe Checkout)
+ *
+ * Concept: "a calm receipt". The checkout carries the whole editorial voice
+ * forward, but here color earns a precise job: ORANGE stays only on the live
+ * "buy" decision (the confirm eyebrow + CTA); GREEN means "this is yours now"
+ * (owned / completed); warm AMBER means "in progress / not yet" (pending +
+ * every failure, so nothing ever alarms). The single memorable moment is the
+ * completion medallion — a quiet green arrival mark on a genuine success.
+ *
+ * All state tones are scoped by the panels' stable data-testid hooks, so the
+ * markup, wiring, and testids are untouched.
+ * ==================================================================== */
+
+/* The price is the number the whole confirm panel turns on — pull it up to a
+   mono, tabular hero so the decision reads at a glance. */
+[data-testid="purchase-panel"] .price-tag {
+  margin-top: var(--space-xxs);
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+
+/* --- Confirm: orange stays on the active decision (eyebrow mark + CTA). --- */
+/* (eyebrow--brand already lights the mark orange; nothing to override here.) */
+
+/* --- Granted states: "this is yours now" reads in success green. --- */
+[data-testid="purchase-owned"] .eyebrow--brand,
+[data-testid="purchase-complete-success"] .eyebrow--brand {
+  --eyebrow-mark: var(--color-success);
+  color: var(--color-success);
+}
+[data-testid="purchase-owned"] .purchase-panel__notice,
+[data-testid="purchase-complete-success"] .purchase-panel__notice {
+  border-left-color: var(--color-success);
+  background-color: color-mix(in srgb, var(--color-success) 6%, var(--color-canvas-soft));
+}
+
+/* The completion medallion — the flow's one arrival moment. A hairline-light
+   green disc with a hand-set check (SVG asset colored to --color-success
+   #1f8a65). Scoped to the just-completed purchase only; the plain "owned" panel
+   stays calmer, so "just now" and "already yours" read differently. */
+[data-testid="purchase-complete-success"]::before {
+  content: "";
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-success) 42%, transparent);
+  background-color: color-mix(in srgb, var(--color-success) 12%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231f8a65' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 L9 17 L4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-bottom: var(--space-xxs);
+  animation: medallion-in 0.4s ease-out both;
+}
+@keyframes medallion-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- In-progress: "we're confirming" reads in warm amber, with a pulsing
+   mark that carries a sense of motion (the same voltage as video processing). */
+[data-testid="purchase-complete-pending"] .eyebrow--brand {
+  --eyebrow-mark: var(--color-warning);
+  color: var(--color-warning);
+}
+[data-testid="purchase-complete-pending"] .eyebrow--brand::before {
+  animation: status-pulse 1.3s ease-in-out infinite;
+}
+[data-testid="purchase-complete-pending"] .purchase-panel__notice {
+  border-left-color: var(--color-warning);
+  background-color: color-mix(in srgb, var(--color-warning) 6%, var(--color-canvas-soft));
+}
+
+/* --- Failure states never alarm: warm amber (not red), framed as "not yet".
+   The confirm-page error and the completion error share one readable callout so
+   a long STRIPE_NOT_CONFIGURED line stays legible instead of a thin red string. */
+[data-testid="purchase-complete-error"] .eyebrow--brand {
+  --eyebrow-mark: var(--color-warning);
+  color: var(--color-warning);
+}
+.purchase-panel .error-text {
+  margin: var(--space-sm) 0 0;
+  padding: var(--space-sm) var(--space-base);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 28%, var(--color-hairline));
+  border-left: 2px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--color-warning) 7%, var(--color-canvas-soft));
+  color: var(--color-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --- Canceled-return note in the course buybox: "you stepped back, nothing was
+   charged — you can still buy". A compact amber "not yet", never a red error. */
+.course-detail__cancel-note {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 26%, var(--color-hairline));
+  border-left: 2px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--color-warning) 7%, var(--color-canvas-soft));
+  color: var(--color-body);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="purchase-complete-success"]::before {
+    animation: none;
+  }
+  [data-testid="purchase-complete-pending"] .eyebrow--brand::before {
+    animation: none;
+  }
+}
+
+/* ========================================================================
+ * Sprint 5 — Protected learn ("受講") experience
+ *
+ * Concept: "the reading room". Once a course is owned, the noise of the
+ * catalog falls away and the screen becomes a quiet studio: one large player
+ * on the left, a persistent lesson table-of-contents on the right. It reuses
+ * the detail page's player/curriculum vocabulary so ownership feels like the
+ * same room with the lights turned up, not a different app.
+ *
+ * Color keeps its earned jobs from Sprint 4: AMBER = "in progress" (the
+ * 続き / resume nudge — the same warm voltage as a video mid-play), GREEN =
+ * "watched to the end" (視聴済み, a byproduct of resume tracking, kept quiet
+ * so it never reads as gamification), ORANGE = the one live decision on the
+ * page (free-preview flag + the retry CTA when playback fails). The ink
+ * pointer-bar marks the active lesson without spending any color at all.
+ *
+ * Every data-testid, href, aria-current, data-* hook and .sr-only stays
+ * untouched — this block is presentation only.
+ * ==================================================================== */
+
+/* ---- Masthead: course title as context, not hero ---- */
+.learn-page__masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xl);
+}
+.learn-page__title {
+  margin: var(--space-xs) 0 6px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.learn-page__facts {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ---- Two-column studio: player left, persistent TOC right ---- */
+.learn-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.learn-player {
+  min-width: 0;
+}
+
+/* The now-playing heading. The lesson title is the page's focal line, so it
+   steps ABOVE the course title in the visual order: a mono index, then the
+   title set large in the editorial 400 weight. */
+.learn-player__heading {
+  margin-bottom: var(--space-base);
+}
+.learn-player__eyebrow {
+  margin: 0 0 5px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.learn-player__lesson-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+/* ---- Player stage (client component) ---- */
+.lesson-player__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+
+/* Resume nudge — the emotional payoff of the protected screen. A warm-amber
+   ribbon above the video: "pick up where you left off". The saved timestamp is
+   pulled into mono so it reads as data. Sits in the same amber "in progress"
+   register as the nav's 続き marker, so the two states rhyme. */
+.lesson-player__resume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: var(--space-sm) var(--space-base);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 26%, var(--color-hairline));
+  border-left: 2px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--color-warning) 6%, var(--color-canvas-soft));
+  color: var(--color-body);
+  font-size: 14px;
+}
+.lesson-player__resume > span:not(.lesson-player__resume-icon) {
+  flex: 1 1 12ch;
+  min-width: 0;
+}
+.lesson-player__resume strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+/* A hairline amber play-disc drawn in CSS; the ⏵ glyph is collapsed (the span
+   is already aria-hidden). */
+.lesson-player__resume-icon {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  font-size: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 34%, transparent);
+  background-color: color-mix(in srgb, var(--color-warning) 14%, transparent);
+}
+.lesson-player__resume-icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 53%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid var(--color-warning);
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
+/* Utility bar under the player: a saving hint on the left, the reload control
+   on the right, split by a hairline so it reads as a footer to the video. */
+.lesson-player__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-hairline-soft);
+}
+.lesson-player__hint {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+}
+.lesson-player__meta {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Error state reuses the player-screen texture (16:9, hairline grid) so a
+   failure still reads as "a video that won't start", not a raw alert box.
+   Following the Sprint 4 rule, failures never alarm: warm amber, not red. */
+.lesson-state--error {
+  border-color: color-mix(in srgb, var(--color-warning) 34%, var(--color-hairline-strong));
+  background-color: color-mix(in srgb, var(--color-warning) 5%, var(--color-canvas-soft));
+}
+.lesson-state--error .lesson-state__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  color: var(--color-warning);
+  font-size: 11px;
+}
+.lesson-state--error .lesson-state__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex: none;
+}
+
+/* ---- Lesson navigation (目次) — the persistent classroom TOC ---- */
+.learn-nav {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  position: sticky;
+  top: 88px;
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-hairline-strong) transparent;
+}
+.learn-nav::-webkit-scrollbar {
+  width: 9px;
+}
+.learn-nav::-webkit-scrollbar-thumb {
+  background-color: var(--color-hairline-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-surface-card);
+}
+.learn-nav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-base);
+  padding-bottom: var(--space-base);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+.learn-nav__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.learn-nav__empty {
+  margin: 0;
+  font-size: 14px;
+}
+.learn-nav__sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.learn-nav__section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-xs);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.learn-nav__section-index {
+  font-size: 11px;
+  color: var(--color-muted-soft);
+}
+.learn-nav__section-empty {
+  margin: 0 0 0 var(--space-sm);
+  font-size: 13px;
+}
+.learn-nav__lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.learn-nav__lesson {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  color: var(--color-body);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.learn-nav__lesson:hover {
+  background-color: var(--color-canvas-soft);
+}
+/* Active = the lesson in the player. Same ink pointer-bar as the detail
+   curriculum and the admin course list — the house marker for "you are here". */
+.learn-nav__lesson--active {
+  border-color: var(--color-hairline-strong);
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink);
+}
+.learn-nav__lesson--active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--color-ink);
+}
+.learn-nav__lesson--active .learn-nav__lesson-title {
+  font-weight: 500;
+}
+.learn-nav__lesson-index {
+  flex: none;
+  min-width: 30px;
+  padding-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--color-muted-soft);
+}
+/* A small green check disc for a watched lesson — quiet, never a trophy. */
+.learn-nav__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-success);
+  border: 1px solid color-mix(in srgb, var(--color-success) 42%, transparent);
+  background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+  border-radius: var(--radius-pill);
+}
+.learn-nav__lesson-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.learn-nav__lesson-title {
+  font-size: 14px;
+  line-height: 1.35;
+  color: inherit;
+}
+/* Status micro-labels: a colored dot + word, sharing the status-chip dialect.
+   Amber "続き" (resume available) and green "視聴済み" (watched). */
+.learn-nav__resume,
+.learn-nav__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.learn-nav__resume::before,
+.learn-nav__done::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex: none;
+}
+.learn-nav__resume {
+  color: var(--color-warning);
+}
+.learn-nav__done {
+  color: var(--color-success);
+}
+/* Free-preview flag — the one place orange earns a badge, matching the detail
+   page's preview chip. */
+.learn-nav__free {
+  flex: none;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 42%, transparent);
+  background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  color: var(--color-primary);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+/* ---- Responsive: collapse the studio to a single column ---- */
+@media (max-width: 900px) {
+  .learn-layout {
+    grid-template-columns: 1fr;
+  }
+  /* The TOC stops floating and drops below the player on narrow screens. */
+  .learn-nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 560px) {
+  .learn-page__masthead {
+    flex-direction: column;
+  }
+  .learn-player__lesson-title {
+    font-size: 21px;
+  }
+  .lesson-player__resume {
+    align-items: flex-start;
   }
 }

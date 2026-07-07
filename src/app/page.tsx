@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getCurrentUser } from "@/lib/session";
 import { LoginButton } from "@/components/LoginButton";
 
@@ -18,6 +19,16 @@ export default async function HomePage() {
           <p className="hero__lead">
             一度購入すれば恒久的に視聴できる動画講座プラットフォームです。まずは無料プレビューで内容を確認できます。
           </p>
+
+          <div className="hero__cta">
+            <Link
+              href="/courses"
+              className="button button--primary"
+              data-testid="hero-catalog-link"
+            >
+              講座一覧を見る
+            </Link>
+          </div>
 
           {user ? (
             <div className="access-panel">

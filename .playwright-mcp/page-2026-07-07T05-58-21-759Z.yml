@@ -1,0 +1,71 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "動画講座プラットフォーム" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: 動画講座プラットフォーム
+      - navigation [ref=e7]:
+        - link "講座一覧" [ref=e8] [cursor=pointer]:
+          - /url: /courses
+        - button "ログイン" [ref=e10] [cursor=pointer]
+  - main [ref=e11]:
+    - generic [ref=e36]:
+      - navigation "パンくず" [ref=e37]:
+        - link "講座カタログ" [ref=e38] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=e39]: /
+        - generic [ref=e40]: TypeScript 完全入門 改訂版
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - paragraph [ref=e43]: 動画講座
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=e44]
+          - paragraph [ref=e45]: 2 セクション ・ 2 レッスン ・ 無料プレビュー 1 本
+        - generic [ref=e46]:
+          - paragraph [ref=e47]: ¥4,500
+          - link "購入する" [ref=e48] [cursor=pointer]:
+            - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe/purchase
+          - paragraph [ref=e49]: 買い切り・恒久視聴。まずは無料プレビューで確認できます。
+      - paragraph [ref=e50]: 改訂された説明文です。
+      - generic [ref=e51]:
+        - region "レッスンプレビュー" [ref=e52]:
+          - 'heading "2.2 レッスンA: 開発環境のセットアップ" [level=2] [ref=e83]'
+          - generic [ref=e54]:
+            - generic [ref=e55]: 🔒
+            - paragraph [ref=e56]: このレッスンは有料です
+            - paragraph [ref=e57]: このレッスンは無料プレビュー対象ではありません。講座を購入すると視聴できます。
+            - paragraph [ref=e84]: ¥4,500
+            - link "購入して視聴する" [ref=e85] [cursor=pointer]:
+              - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe/purchase
+        - complementary "カリキュラム" [ref=e58]:
+          - generic [ref=e59]:
+            - heading "カリキュラム" [level=2] [ref=e60]
+            - generic [ref=e61]: 2 レッスン
+          - list [ref=e62]:
+            - listitem [ref=e63]:
+              - paragraph [ref=e64]:
+                - generic [ref=e65]: "01"
+                - text: "第2章: 応用"
+              - paragraph [ref=e66]: レッスンがありません。
+            - listitem [ref=e67]:
+              - paragraph [ref=e68]:
+                - generic [ref=e69]: "02"
+                - text: "第1章: はじめに"
+              - list [ref=e70]:
+                - listitem [ref=e71]:
+                  - 'link "2.1 レッスンB: 変数と型 無料" [ref=e72] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe?lesson=1202eb6e-cf7f-4087-9675-15bccee4dece
+                    - generic [ref=e73]: "2.1"
+                    - generic [ref=e74]: "レッスンB: 変数と型"
+                    - generic [ref=e75]: 無料
+                - listitem [ref=e76]:
+                  - 'link "2.2 レッスンA: 開発環境のセットアップ ロック中 有料" [active] [ref=e77] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe?lesson=121a7447-8445-4a36-9ff4-61dd3bf227ca
+                    - generic [ref=e78]: "2.2"
+                    - generic [ref=e79]: "レッスンA: 開発環境のセットアップ"
+                    - generic [ref=e80]:
+                      - generic [ref=e81]: 🔒
+                      - generic [ref=e82]: ロック中
+                      - text: 有料
+  - button "Open Next.js Dev Tools" [ref=e31] [cursor=pointer]:
+    - img [ref=e32]
+  - alert [ref=e35]: TypeScript 完全入門 改訂版 | 動画講座プラットフォーム

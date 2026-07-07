@@ -1,0 +1,68 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link "動画講座プラットフォーム" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f2e6]: 動画講座プラットフォーム
+      - navigation [ref=f2e7]:
+        - link "講座一覧" [ref=f2e8] [cursor=pointer]:
+          - /url: /courses
+        - link "管理画面" [ref=f2e9] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f2e10]: 管理画面
+        - generic [ref=f2e13]: Admin User
+        - button "ログアウト" [ref=f2e14] [cursor=pointer]
+  - main [ref=f2e15]:
+    - generic [ref=f2e16]:
+      - navigation "パンくず" [ref=f2e17]:
+        - link "講座カタログ" [ref=f2e18] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=f2e19]: /
+        - generic [ref=f2e20]: TypeScript 完全入門 改訂版
+      - generic [ref=f2e21]:
+        - generic [ref=f2e22]:
+          - paragraph [ref=f2e23]: 動画講座
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=f2e24]
+          - paragraph [ref=f2e25]: 2 セクション ・ 2 レッスン ・ 無料プレビュー 1 本
+        - generic [ref=f2e26]:
+          - paragraph [ref=f2e27]: ¥4,500
+          - button "購入する" [ref=f2e29] [cursor=pointer]
+          - paragraph [ref=f2e30]: 買い切り・恒久視聴。まずは無料プレビューで確認できます。
+      - paragraph [ref=f2e31]: 改訂された説明文です。
+      - generic [ref=f2e32]:
+        - region "レッスンプレビュー" [ref=f2e33]:
+          - 'heading "2.1 レッスンB: 変数と型" [level=2] [ref=f2e34]'
+          - generic [ref=f2e35]:
+            - generic [ref=f2e36]: 無料プレビュー
+            - paragraph [ref=f2e37]: プレビュー準備中
+            - paragraph [ref=f2e38]: このレッスンは無料で視聴できますが、動画がまだアップロードされていません（この環境では bunny.net が未設定です）。動画が用意されるとここで再生できます。
+        - complementary "カリキュラム" [ref=f2e39]:
+          - generic [ref=f2e40]:
+            - heading "カリキュラム" [level=2] [ref=f2e41]
+            - generic [ref=f2e42]: 2 レッスン
+          - list [ref=f2e43]:
+            - listitem [ref=f2e44]:
+              - paragraph [ref=f2e45]:
+                - generic [ref=f2e46]: "01"
+                - text: "第2章: 応用"
+              - paragraph [ref=f2e47]: レッスンがありません。
+            - listitem [ref=f2e48]:
+              - paragraph [ref=f2e49]:
+                - generic [ref=f2e50]: "02"
+                - text: "第1章: はじめに"
+              - list [ref=f2e51]:
+                - listitem [ref=f2e52]:
+                  - 'link "2.1 レッスンB: 変数と型 無料" [ref=f2e53] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe?lesson=1202eb6e-cf7f-4087-9675-15bccee4dece
+                    - generic [ref=f2e54]: "2.1"
+                    - generic [ref=f2e55]: "レッスンB: 変数と型"
+                    - generic [ref=f2e56]: 無料
+                - listitem [ref=f2e57]:
+                  - 'link "2.2 レッスンA: 開発環境のセットアップ ロック中 有料" [ref=f2e58] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe?lesson=121a7447-8445-4a36-9ff4-61dd3bf227ca
+                    - generic [ref=f2e59]: "2.2"
+                    - generic [ref=f2e60]: "レッスンA: 開発環境のセットアップ"
+                    - generic [ref=f2e61]:
+                      - generic [ref=f2e62]: 🔒
+                      - generic [ref=f2e63]: ロック中
+                      - text: 有料

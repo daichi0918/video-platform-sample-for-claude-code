@@ -1,13 +1,17 @@
+import Link from "next/link";
 import { getCurrentUser } from "@/lib/session";
+import { listCourses } from "@/lib/courses";
 
 /**
  * Admin dashboard landing. Only reachable by admins — the /admin layout guard
- * guarantees `getCurrentUser()` here is a non-null admin. Course/section/lesson
- * management arrives in later sprints; this sprint establishes the protected
- * shell and confirms admin access works.
+ * guarantees `getCurrentUser()` here is a non-null admin. From here the admin
+ * jumps into course/section/lesson management.
  */
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage() {
-  const user = await getCurrentUser();
+  const [user, courses] = await Promise.all([getCurrentUser(), listCourses()]);
+  const publishedCount = courses.filter((c) => c.published).length;
 
   return (
     <div className="container page">
@@ -21,37 +25,39 @@ export default async function AdminPage() {
 
       <div className="admin-grid">
         <section className="admin-panel">
-          <h2>このスプリントの範囲</h2>
+          <h2>コース管理</h2>
           <p className="muted">
-            Sprint 1 では認証と管理画面の保護までを実装しています。コース・セクション・レッスンの管理機能は次のスプリントで追加されます。
+            コースの作成・編集、セクションとレッスンの追加・並べ替え、動画のアップロード、無料プレビュー指定、公開 / 非公開の切り替えを行います。
           </p>
-
-          <div className="admin-skeleton" aria-hidden="true">
-            {["01", "02", "03"].map((n) => (
-              <div key={n} className="admin-skeleton__row">
-                <span className="admin-skeleton__idx">{n}</span>
-                <span className="admin-skeleton__fill admin-skeleton__fill--wide" />
-                <span className="admin-skeleton__fill admin-skeleton__fill--dot" />
-              </div>
-            ))}
+          <div className="admin-panel__cta">
+            <Link href="/admin/courses" className="button button--primary">
+              コース一覧へ
+            </Link>
+            <Link
+              href="/admin/courses/new"
+              className="button button--secondary"
+            >
+              新規コース作成
+            </Link>
           </div>
         </section>
 
         <aside className="admin-panel">
           <h2>ステータス</h2>
-          <p className="muted">
-            認証と管理画面の保護は有効です。次のスプリントで講座管理を追加します。
-          </p>
-          <div className="admin-skeleton" aria-hidden="true">
-            <div className="admin-skeleton__row">
-              <span className="admin-skeleton__idx">—</span>
-              <span className="admin-skeleton__fill admin-skeleton__fill--wide" />
+          <dl className="stat-list">
+            <div className="stat-list__row">
+              <dt className="muted">登録コース数</dt>
+              <dd className="mono">{courses.length}</dd>
             </div>
-            <div className="admin-skeleton__row">
-              <span className="admin-skeleton__idx">—</span>
-              <span className="admin-skeleton__fill admin-skeleton__fill--wide" />
+            <div className="stat-list__row">
+              <dt className="muted">公開中</dt>
+              <dd className="mono">{publishedCount}</dd>
             </div>
-          </div>
+            <div className="stat-list__row">
+              <dt className="muted">非公開（下書き）</dt>
+              <dd className="mono">{courses.length - publishedCount}</dd>
+            </div>
+          </dl>
         </aside>
       </div>
     </div>

@@ -1,0 +1,38 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "動画講座プラットフォーム" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e6]: 動画講座プラットフォーム
+      - navigation [ref=f4e7]:
+        - link "講座一覧" [ref=f4e8] [cursor=pointer]:
+          - /url: /courses
+        - link "管理画面" [ref=f4e9] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f4e10]: 管理画面
+        - generic [ref=f4e13]: Admin User
+        - button "ログアウト" [ref=f4e14] [cursor=pointer]
+  - main [ref=f4e15]:
+    - generic [ref=f4e17]:
+      - generic [ref=f4e18]:
+        - paragraph [ref=f4e19]: 買い切り / 恒久視聴
+        - heading "買い切りで、ずっと学べる動画講座。" [level=1] [ref=f4e20]
+        - paragraph [ref=f4e21]: 一度購入すれば恒久的に視聴できる動画講座プラットフォームです。まずは無料プレビューで内容を確認できます。
+        - link "講座一覧を見る" [ref=f4e23] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=f4e24]:
+          - generic [ref=f4e25]:
+            - generic [ref=f4e26]: アカウント
+            - generic [ref=f4e27]: admin
+          - generic [ref=f4e28]:
+            - heading "ようこそ、Admin User さん" [level=2] [ref=f4e29]
+            - paragraph [ref=f4e30]:
+              - text: "現在ログイン中です（ロール:"
+              - strong [ref=f4e31]: admin
+              - text: ）。 ヘッダーの「管理画面」から講座を管理できます。
+      - complementary [ref=f4e32]:
+        - generic [ref=f4e33]:
+          - generic [ref=f4e35]: 無料プレビュー
+          - generic [ref=f4e37]:
+            - generic [ref=f4e38]: 00:00
+            - generic [ref=f4e41]: 12:40

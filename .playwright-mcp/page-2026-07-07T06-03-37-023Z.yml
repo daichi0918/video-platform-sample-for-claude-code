@@ -1,0 +1,20 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "動画講座プラットフォーム" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e6]: 動画講座プラットフォーム
+      - navigation [ref=f3e7]:
+        - link "講座一覧" [ref=f3e8] [cursor=pointer]:
+          - /url: /courses
+        - button "ログイン" [ref=f3e10] [cursor=pointer]
+  - main [ref=f3e11]:
+    - generic [ref=f3e12]:
+      - generic [ref=f3e13]:
+        - paragraph [ref=f3e14]: 講座カタログ
+        - heading "公開中の講座" [level=1] [ref=f3e15]
+        - paragraph [ref=f3e16]: 気になる講座を選んで、無料プレビューから内容を確認できます。
+      - generic [ref=f3e17]:
+        - paragraph [ref=f3e18]: 講座がありません
+        - paragraph [ref=f3e19]: 現在公開中の講座はありません。近日中に公開予定です。
+  - alert [ref=f3e20]

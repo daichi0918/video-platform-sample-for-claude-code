@@ -1,0 +1,22 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "動画講座プラットフォーム" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: 動画講座プラットフォーム
+      - navigation [ref=e7]:
+        - link "講座一覧" [ref=e8] [cursor=pointer]:
+          - /url: /courses
+        - button "ログイン" [ref=e10] [cursor=pointer]
+  - main [ref=e11]:
+    - generic [ref=e71]:
+      - paragraph [ref=e72]: サインイン
+      - heading "ログイン" [level=1] [ref=e73]
+      - paragraph [ref=e74]: Google アカウントでログインしてください。ログインは Google のみに対応しています。
+      - button "Google でログイン" [ref=e77] [cursor=pointer]:
+        - img [ref=e78]
+        - text: Google でログイン
+      - paragraph [ref=e83]: 買い切り動画講座プラットフォーム
+  - button "Open Next.js Dev Tools" [ref=e65] [cursor=pointer]:
+    - img [ref=e66]
+  - alert [ref=e69]: 動画講座プラットフォーム

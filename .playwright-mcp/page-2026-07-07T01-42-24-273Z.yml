@@ -1,0 +1,69 @@
+- generic [active] [ref=f8e1]:
+  - banner [ref=f8e2]:
+    - generic [ref=f8e3]:
+      - link "動画講座プラットフォーム" [ref=f8e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e6]: 動画講座プラットフォーム
+      - navigation [ref=f8e7]:
+        - link "管理画面" [ref=f8e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f8e9]: 管理画面
+        - generic [ref=f8e12]: Admin User
+        - button "ログアウト" [ref=f8e13] [cursor=pointer]
+  - main [ref=f8e14]:
+    - generic [ref=f8e56]:
+      - navigation "パンくず" [ref=f8e57]:
+        - link "コース一覧" [ref=f8e58] [cursor=pointer]:
+          - /url: /admin/courses
+        - generic [ref=f8e59]: /
+        - generic [ref=f8e60]: 非公開テストコース
+      - generic [ref=f8e61]:
+        - generic [ref=f8e62]:
+          - paragraph [ref=f8e63]: コース編集
+          - heading "非公開テストコース" [level=1] [ref=f8e64]
+          - generic [ref=f8e65]:
+            - generic [ref=f8e66]: 非公開
+            - generic [ref=f8e67]: 無料
+        - generic [ref=f8e68]:
+          - button "公開する" [ref=f8e70] [cursor=pointer]
+          - button "コースを削除" [ref=f8e72] [cursor=pointer]
+      - generic [ref=f8e73]:
+        - generic [ref=f8e74]:
+          - heading "コース情報" [level=2] [ref=f8e75]
+          - generic [ref=f8e76]:
+            - generic [ref=f8e77]:
+              - generic [ref=f8e78]:
+                - text: タイトル
+                - generic [ref=f8e79]: 必須
+              - textbox "タイトル 必須" [ref=f8e80]:
+                - /placeholder: "例: はじめての TypeScript"
+                - text: 非公開テストコース
+            - generic [ref=f8e81]:
+              - generic [ref=f8e82]: 説明
+              - textbox "説明" [ref=f8e83]:
+                - /placeholder: このコースで学べる内容を記述します。
+            - generic [ref=f8e84]:
+              - generic [ref=f8e85]:
+                - text: 価格 (JPY)
+                - generic [ref=f8e86]: 必須
+              - generic [ref=f8e87]:
+                - generic [ref=f8e88]: ¥
+                - textbox "価格 (JPY) 必須" [ref=f8e89]:
+                  - /placeholder: "3000"
+                  - text: "0"
+              - paragraph [ref=f8e90]: 0以上の半角数字（整数）。無料の場合は 0。
+            - generic [ref=f8e92] [cursor=pointer]:
+              - checkbox "公開する（受講者向けの一覧に表示）" [ref=f8e93]
+              - generic [ref=f8e94]: 公開する（受講者向けの一覧に表示）
+            - button "変更を保存" [ref=f8e96] [cursor=pointer]
+        - generic [ref=f8e97]:
+          - generic [ref=f8e98]:
+            - heading "カリキュラム" [level=2] [ref=f8e99]
+            - generic [ref=f8e100]: 0 セクション
+          - generic [ref=f8e103]:
+            - textbox "新しいセクション名" [ref=f8e104]
+            - button "セクション追加" [ref=f8e105] [cursor=pointer]
+          - paragraph [ref=f8e106]: セクションがありません。上のフォームから追加してください。
+  - button "Open Next.js Dev Tools" [ref=f8e51] [cursor=pointer]:
+    - img [ref=f8e52]
+  - alert [ref=f8e55]

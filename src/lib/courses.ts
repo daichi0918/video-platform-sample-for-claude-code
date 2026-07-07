@@ -364,6 +364,25 @@ export async function getLesson(id: string): Promise<Lesson | null> {
   return res.rows.length ? mapLesson(res.rows[0]) : null;
 }
 
+/**
+ * Resolves the owning course id for a lesson (lesson -> section -> course), or
+ * null if the lesson does not exist. Used by the access-control layer to check
+ * the viewer's entitlement before issuing a signed URL or saving progress.
+ */
+export async function getLessonCourseId(
+  lessonId: string,
+): Promise<string | null> {
+  const db = getDb();
+  const res = await db.execute({
+    sql: `SELECT s."course_id" AS "course_id"
+            FROM "lesson" l
+            JOIN "section" s ON s."id" = l."section_id"
+          WHERE l."id" = ?`,
+    args: [lessonId],
+  });
+  return res.rows.length ? strOrNull(res.rows[0].course_id) : null;
+}
+
 export async function addLesson(
   sectionId: string,
   title: string,

@@ -1,0 +1,25 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "動画講座プラットフォーム" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e6]: 動画講座プラットフォーム
+      - navigation [ref=f4e7]:
+        - link "講座一覧" [ref=f4e8] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=f4e11]: Normal User
+        - button "ログアウト" [ref=f4e12] [cursor=pointer]
+  - main [ref=f4e13]:
+    - generic [ref=f4e14]:
+      - generic [ref=f4e15]:
+        - paragraph [ref=f4e16]: 講座カタログ
+        - heading "公開中の講座" [level=1] [ref=f4e17]
+        - paragraph [ref=f4e18]: 気になる講座を選んで、無料プレビューから内容を確認できます。
+      - list [ref=f4e19]:
+        - listitem [ref=f4e20]:
+          - link "TypeScript 完全入門 改訂版 改訂された説明文です。 ¥4,500" [ref=f4e21] [cursor=pointer]:
+            - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe
+            - generic [ref=f4e24]:
+              - heading "TypeScript 完全入門 改訂版" [level=2] [ref=f4e25]
+              - paragraph [ref=f4e26]: 改訂された説明文です。
+              - paragraph [ref=f4e27]: ¥4,500

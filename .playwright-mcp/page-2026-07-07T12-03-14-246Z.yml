@@ -1,0 +1,66 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "動画講座プラットフォーム" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: 動画講座プラットフォーム
+      - navigation [ref=e7]:
+        - link "講座一覧" [ref=e8] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=e11]: Normal User
+        - button "ログアウト" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - navigation "パンくず" [ref=e15]:
+        - link "講座カタログ" [ref=e16] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=e17]: /
+        - link "TypeScript 完全入門 改訂版" [ref=e18] [cursor=pointer]:
+          - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe
+        - generic [ref=e19]: /
+        - generic [ref=e20]: 受講
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - paragraph [ref=e23]: 受講画面
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=e24]
+          - paragraph [ref=e25]: 2 セクション ・ 2 レッスン
+        - link "講座ページへ戻る" [ref=e26] [cursor=pointer]:
+          - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe
+      - generic [ref=e27]:
+        - region "レッスンプレイヤー" [ref=e28]:
+          - generic [ref=e29]:
+            - paragraph [ref=e30]: "2.1"
+            - 'heading "レッスンB: 変数と型" [level=2] [ref=e31]'
+          - alert [ref=e33]:
+            - generic [ref=e34]: 動画を再生できません
+            - paragraph [ref=e35]: 動画を読み込めませんでした
+            - paragraph [ref=e36]: この レッスンにはまだ動画がアップロードされていません。
+            - button "再試行" [ref=e37] [cursor=pointer]
+        - complementary "レッスン一覧" [ref=e38]:
+          - generic [ref=e39]:
+            - heading "レッスン一覧" [level=2] [ref=e40]
+            - generic [ref=e41]: 2 本
+          - list [ref=e42]:
+            - listitem [ref=e43]:
+              - paragraph [ref=e44]:
+                - generic [ref=e45]: "01"
+                - text: "第2章: 応用"
+              - paragraph [ref=e46]: レッスンがありません。
+            - listitem [ref=e47]:
+              - paragraph [ref=e48]:
+                - generic [ref=e49]: "02"
+                - text: "第1章: はじめに"
+              - list [ref=e50]:
+                - listitem [ref=e51]:
+                  - 'link "2.1 レッスンB: 変数と型 無料" [ref=e52] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe/learn?lesson=1202eb6e-cf7f-4087-9675-15bccee4dece
+                    - generic [ref=e53]: "2.1"
+                    - generic [ref=e55]: "レッスンB: 変数と型"
+                    - generic [ref=e56]: 無料
+                - listitem [ref=e57]:
+                  - 'link "2.2 レッスンA: 開発環境のセットアップ 続き" [ref=e58] [cursor=pointer]':
+                    - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe/learn?lesson=121a7447-8445-4a36-9ff4-61dd3bf227ca
+                    - generic [ref=e59]: "2.2"
+                    - generic [ref=e60]:
+                      - generic [ref=e61]: "レッスンA: 開発環境のセットアップ"
+                      - generic [ref=e62]: 続き

@@ -11,8 +11,13 @@
  * Server-only module (uses the API key). Never import from a client component.
  */
 
+import { createHash } from "node:crypto";
+
 const STREAM_API_BASE = "https://video.bunnycdn.com";
 const IFRAME_EMBED_BASE = "https://iframe.mediadelivery.net/embed";
+
+/** Default lifetime of a signed playback URL (seconds). Kept short on purpose. */
+export const SIGNED_URL_TTL_SECONDS = 60 * 60 * 3; // 3 hours
 
 export interface BunnyConfig {
   libraryId: string;
@@ -167,6 +172,17 @@ export async function uploadBunnyVideo(
   body: ArrayBuffer | Uint8Array,
 ): Promise<void> {
   const config = requireBunnyConfig();
+  // Normalize to a plain ArrayBuffer so the value is a well-typed BodyInit. A raw
+  // Uint8Array<ArrayBufferLike> is not assignable to BodyInit under current DOM
+  // lib types (its backing buffer could in theory be a SharedArrayBuffer); the
+  // copy below yields a definite ArrayBuffer carrying the exact same octets.
+  const buffer: ArrayBuffer =
+    body instanceof Uint8Array
+      ? (body.buffer.slice(
+          body.byteOffset,
+          body.byteOffset + body.byteLength,
+        ) as ArrayBuffer)
+      : body;
   const res = await fetch(
     `${STREAM_API_BASE}/library/${config.libraryId}/videos/${guid}`,
     {
@@ -175,7 +191,7 @@ export async function uploadBunnyVideo(
         AccessKey: config.apiKey,
         "Content-Type": "application/octet-stream",
       },
-      body: body instanceof Uint8Array ? body : new Uint8Array(body),
+      body: buffer,
     },
   );
 
@@ -258,6 +274,141 @@ export function describeBunnyStatus(status: number | null): {
     default:
       return { label: "未アップロード", playable: false, failed: false };
   }
+}
+
+// ---------------------------------------------------------------------------
+// Signed (time-limited) playback URLs — bunny.net Token Authentication.
+//
+// The iframe embed and the CDN media URLs can be protected with bunny.net's
+// "Token Authentication". The token is a SHA-256 hash of a secret key + the
+// resource + an `expires` UNIX timestamp. After `expires` passes, bunny.net's
+// edge returns 403 for the same URL, so a leaked link stops working. The secret
+// key NEVER leaves the server — only the derived token + expires go to the
+// client, and only after the server has verified the viewer's entitlement.
+//
+// Two token flavours (both implemented, both real):
+//   - Embed token:  SHA256_hex(tokenKey + videoGuid + expires)      -> iframe URL
+//   - Path token:   SHA256_hex(tokenKey + path      + expires)      -> CDN URL
+// ---------------------------------------------------------------------------
+
+export class BunnySigningNotConfiguredError extends Error {
+  readonly code = "BUNNY_SIGNING_NOT_CONFIGURED";
+  constructor() {
+    super(
+      "bunny.net の署名鍵 (BUNNY_STREAM_TOKEN_KEY) が未設定です。署名付きURLを発行できません。",
+    );
+    this.name = "BunnySigningNotConfiguredError";
+  }
+}
+
+/** Reads the URL-token-authentication key, or null if unset/placeholder. */
+export function readBunnyTokenKey(): string | null {
+  const key = process.env.BUNNY_STREAM_TOKEN_KEY;
+  if (isPlaceholder(key)) return null;
+  return (key as string).trim();
+}
+
+export function isBunnySigningConfigured(): boolean {
+  return readBunnyTokenKey() !== null;
+}
+
+function sha256Hex(input: string): string {
+  return createHash("sha256").update(input, "utf8").digest("hex");
+}
+
+/**
+ * Embed token = SHA256_hex(tokenKey + videoGuid + expires). `expires` is a UNIX
+ * timestamp (seconds). This is the token bunny.net checks on the iframe embed.
+ */
+export function signBunnyEmbedToken(
+  tokenKey: string,
+  guid: string,
+  expires: number,
+): string {
+  return sha256Hex(`${tokenKey}${guid}${expires}`);
+}
+
+/**
+ * Path token = SHA256_hex(tokenKey + path + expires), for direct CDN media URLs
+ * (e.g. the HLS manifest). `path` is the URL path incl. leading slash.
+ */
+export function signBunnyPathToken(
+  tokenKey: string,
+  path: string,
+  expires: number,
+): string {
+  return sha256Hex(`${tokenKey}${path}${expires}`);
+}
+
+export interface SignedPlayback {
+  /** Time-limited iframe embed URL (token + expires appended). */
+  iframeUrl: string;
+  /** Time-limited HLS manifest URL, or "" when no CDN hostname is known. */
+  hlsUrl: string;
+  /** UNIX timestamp (seconds) after which the token is rejected. */
+  expires: number;
+}
+
+/**
+ * Builds a signed, time-limited playback bundle for a video. Throws
+ * `BunnySigningNotConfiguredError` when the signing key is unset — it NEVER
+ * fabricates an unsigned/fake URL. Callers turn that into an honest "準備中"
+ * state rather than shipping an unprotected link.
+ *
+ * @param expiresAt absolute expiry as a UNIX timestamp (seconds). Defaults to
+ *                  now + SIGNED_URL_TTL_SECONDS.
+ */
+export function buildSignedPlayback(
+  libraryId: string,
+  guid: string,
+  options: { cdnHostname?: string; expiresAt?: number } = {},
+): SignedPlayback {
+  const tokenKey = readBunnyTokenKey();
+  if (!tokenKey) {
+    throw new BunnySigningNotConfiguredError();
+  }
+  const expires =
+    options.expiresAt ?? Math.floor(Date.now() / 1000) + SIGNED_URL_TTL_SECONDS;
+
+  const embedToken = signBunnyEmbedToken(tokenKey, guid, expires);
+  const iframeUrl =
+    `${IFRAME_EMBED_BASE}/${libraryId}/${guid}` +
+    `?token=${embedToken}&expires=${expires}&autoplay=false&preload=true`;
+
+  let hlsUrl = "";
+  const host = options.cdnHostname?.replace(/^https?:\/\//, "");
+  if (host) {
+    const path = `/${guid}/playlist.m3u8`;
+    const pathToken = signBunnyPathToken(tokenKey, path, expires);
+    hlsUrl = `https://${host}${path}?token=${pathToken}&expires=${expires}`;
+  }
+
+  return { iframeUrl, hlsUrl, expires };
+}
+
+/**
+ * Verifies a previously-issued embed token: recomputes it from the secret key
+ * and checks it has not expired. Used by our own playback endpoint to reject
+ * tampered or stale tokens (the CDN enforces the same rule at the edge). A
+ * `null`/unset signing key means verification always fails closed.
+ */
+export function verifyBunnyEmbedToken(
+  guid: string,
+  token: string,
+  expires: number,
+  now: number = Math.floor(Date.now() / 1000),
+): { valid: boolean; reason?: "expired" | "bad_token" | "not_configured" } {
+  const tokenKey = readBunnyTokenKey();
+  if (!tokenKey) return { valid: false, reason: "not_configured" };
+  if (!Number.isFinite(expires) || expires <= now) {
+    return { valid: false, reason: "expired" };
+  }
+  const expected = signBunnyEmbedToken(tokenKey, guid, expires);
+  // constant-length hex compare; both are 64-char sha256 hex strings.
+  if (expected.length !== token.length || expected !== token) {
+    return { valid: false, reason: "bad_token" };
+  }
+  return { valid: true };
 }
 
 function normalizeVideo(data: BunnyVideoResponse): BunnyVideo {

@@ -1,0 +1,153 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - generic [ref=f9e3]:
+      - link "動画講座プラットフォーム" [ref=f9e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f9e6]: 動画講座プラットフォーム
+      - navigation [ref=f9e7]:
+        - link "管理画面" [ref=f9e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f9e9]: 管理画面
+        - generic [ref=f9e12]: Admin User
+        - button "ログアウト" [ref=f9e13] [cursor=pointer]
+  - main [ref=f9e14]:
+    - generic [ref=f9e15]:
+      - navigation "パンくず" [ref=f9e16]:
+        - link "コース一覧" [ref=f9e17] [cursor=pointer]:
+          - /url: /admin/courses
+        - generic [ref=f9e18]: /
+        - generic [ref=f9e19]: TypeScript 完全入門 改訂版
+      - generic [ref=f9e20]:
+        - generic [ref=f9e21]:
+          - paragraph [ref=f9e22]: コース編集
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=f9e23]
+          - generic [ref=f9e24]:
+            - generic [ref=f9e25]: 公開中
+            - generic [ref=f9e26]: ¥4,500
+        - generic [ref=f9e27]:
+          - button "非公開にする" [ref=f9e29] [cursor=pointer]
+          - button "コースを削除" [ref=f9e31] [cursor=pointer]
+      - generic [ref=f9e32]:
+        - generic [ref=f9e33]:
+          - heading "コース情報" [level=2] [ref=f9e34]
+          - generic [ref=f9e35]:
+            - generic [ref=f9e36]:
+              - generic [ref=f9e37]:
+                - text: タイトル
+                - generic [ref=f9e38]: 必須
+              - textbox "タイトル 必須" [ref=f9e39]:
+                - /placeholder: "例: はじめての TypeScript"
+                - text: TypeScript 完全入門 改訂版
+            - generic [ref=f9e40]:
+              - generic [ref=f9e41]: 説明
+              - textbox "説明" [ref=f9e42]:
+                - /placeholder: このコースで学べる内容を記述します。
+                - text: 改訂された説明文です。
+            - generic [ref=f9e43]:
+              - generic [ref=f9e44]:
+                - text: 価格 (JPY)
+                - generic [ref=f9e45]: 必須
+              - generic [ref=f9e46]:
+                - generic [ref=f9e47]: ¥
+                - textbox "価格 (JPY) 必須" [ref=f9e48]:
+                  - /placeholder: "3000"
+                  - text: "4500"
+              - paragraph [ref=f9e49]: 0以上の半角数字（整数）。無料の場合は 0。
+            - generic [ref=f9e51] [cursor=pointer]:
+              - checkbox "公開する（受講者向けの一覧に表示）" [checked] [ref=f9e52]
+              - generic [ref=f9e53]: 公開する（受講者向けの一覧に表示）
+            - button "変更を保存" [ref=f9e55] [cursor=pointer]
+        - generic [ref=f9e56]:
+          - generic [ref=f9e57]:
+            - heading "カリキュラム" [level=2] [ref=f9e58]
+            - generic [ref=f9e59]: 2 セクション
+          - generic [ref=f9e62]:
+            - textbox "新しいセクション名" [ref=f9e63]
+            - button "セクション追加" [ref=f9e64] [cursor=pointer]
+          - list [ref=f9e65]:
+            - listitem [ref=f9e66]:
+              - generic [ref=f9e67]:
+                - generic [ref=f9e68]: "01"
+                - generic [ref=f9e71]:
+                  - textbox "セクション名" [ref=f9e72]: "第2章: 応用"
+                  - button "名称を保存" [ref=f9e73] [cursor=pointer]
+                - generic [ref=f9e74]:
+                  - button "セクションを上へ" [disabled] [ref=f9e76]: ↑
+                  - button "セクションを下へ" [ref=f9e78] [cursor=pointer]: ↓
+                  - button "セクションを削除" [ref=f9e80] [cursor=pointer]: ✕
+              - paragraph [ref=f9e81]: レッスンがありません。
+              - generic [ref=f9e84]:
+                - textbox "新しいレッスンのタイトル" [ref=f9e85]
+                - button "レッスン追加" [ref=f9e86] [cursor=pointer]
+            - listitem [ref=f9e87]:
+              - generic [ref=f9e88]:
+                - generic [ref=f9e89]: "02"
+                - generic [ref=f9e92]:
+                  - textbox "セクション名" [ref=f9e93]: "第1章: はじめに"
+                  - button "名称を保存" [ref=f9e94] [cursor=pointer]
+                - generic [ref=f9e95]:
+                  - button "セクションを上へ" [ref=f9e97] [cursor=pointer]: ↑
+                  - button "セクションを下へ" [disabled] [ref=f9e99]: ↓
+                  - button "セクションを削除" [ref=f9e101] [cursor=pointer]: ✕
+              - list [ref=f9e102]:
+                - listitem [ref=f9e103]:
+                  - generic [ref=f9e104]:
+                    - generic [ref=f9e105]: "2.1"
+                    - generic [ref=f9e108]:
+                      - textbox "レッスンタイトル" [ref=f9e109]: "レッスンB: 変数と型"
+                      - button "タイトル保存" [ref=f9e110] [cursor=pointer]
+                    - generic [ref=f9e111]:
+                      - button "レッスンを上へ" [disabled] [ref=f9e113]: ↑
+                      - button "レッスンを下へ" [ref=f9e115] [cursor=pointer]: ↓
+                      - button "レッスンを削除" [ref=f9e117] [cursor=pointer]: ✕
+                  - generic [ref=f9e118]:
+                    - generic [ref=f9e119]: 無料プレビュー
+                    - generic [ref=f9e120]: 未アップロード
+                    - button "無料プレビューを解除" [ref=f9e122] [cursor=pointer]
+                  - generic [ref=f9e123]:
+                    - note [ref=f9e124]:
+                      - text: bunny.net（Stream）が未設定です。
+                      - code [ref=f9e125]: BUNNY_STREAM_LIBRARY_ID
+                      - text: /
+                      - code [ref=f9e126]: BUNNY_STREAM_API_KEY
+                      - text: /
+                      - code [ref=f9e127]: BUNNY_STREAM_CDN_HOSTNAME
+                      - text: を設定するとアップロードと再生が有効になります。
+                    - generic [ref=f9e129]: 未アップロード
+                    - generic [ref=f9e130]:
+                      - button "Choose File" [ref=f9e131] [cursor=pointer]
+                      - button "動画をアップロード" [ref=f9e132] [cursor=pointer]
+                    - alert [ref=f9e178]: "bunny.net（Stream）が未設定です。未設定の変数: BUNNY_STREAM_LIBRARY_ID, BUNNY_STREAM_API_KEY, BUNNY_STREAM_CDN_HOSTNAME。.env に設定してください。"
+                - listitem [ref=f9e133]:
+                  - generic [ref=f9e134]:
+                    - generic [ref=f9e135]: "2.2"
+                    - generic [ref=f9e138]:
+                      - textbox "レッスンタイトル" [ref=f9e139]: "レッスンA: 開発環境のセットアップ"
+                      - button "タイトル保存" [ref=f9e140] [cursor=pointer]
+                    - generic [ref=f9e141]:
+                      - button "レッスンを上へ" [ref=f9e143] [cursor=pointer]: ↑
+                      - button "レッスンを下へ" [disabled] [ref=f9e145]: ↓
+                      - button "レッスンを削除" [ref=f9e147] [cursor=pointer]: ✕
+                  - generic [ref=f9e148]:
+                    - generic [ref=f9e149]: 有料
+                    - generic [ref=f9e150]: 未アップロード
+                    - button "無料プレビューに指定" [ref=f9e152] [cursor=pointer]
+                  - generic [ref=f9e153]:
+                    - note [ref=f9e154]:
+                      - text: bunny.net（Stream）が未設定です。
+                      - code [ref=f9e155]: BUNNY_STREAM_LIBRARY_ID
+                      - text: /
+                      - code [ref=f9e156]: BUNNY_STREAM_API_KEY
+                      - text: /
+                      - code [ref=f9e157]: BUNNY_STREAM_CDN_HOSTNAME
+                      - text: を設定するとアップロードと再生が有効になります。
+                    - generic [ref=f9e159]: 未アップロード
+                    - generic [ref=f9e160]:
+                      - button "Choose File" [ref=f9e161] [cursor=pointer]
+                      - button "動画をアップロード" [ref=f9e162] [cursor=pointer]
+              - generic [ref=f9e165]:
+                - textbox "新しいレッスンのタイトル" [ref=f9e166]
+                - button "レッスン追加" [ref=f9e167] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f9e173] [cursor=pointer]:
+    - img [ref=f9e174]
+  - alert [ref=f9e177]

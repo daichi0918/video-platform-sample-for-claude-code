@@ -24,6 +24,10 @@ export async function Header() {
         </Link>
 
         <nav className="site-header__nav">
+          <Link href="/courses" className="nav-link" data-testid="nav-catalog">
+            <span>講座一覧</span>
+          </Link>
+
           {user ? (
             <>
               {user.role === "admin" ? (

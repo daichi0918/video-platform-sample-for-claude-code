@@ -127,6 +127,45 @@ const statements = [
     "updated_at" TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS "idx_lesson_section" ON "lesson" ("section_id")`,
+
+  // ----- Sprint 4: purchase entitlements -----
+
+  // A row here means `user_id` owns lifetime access to `course_id`. Rows are
+  // written ONLY by a verified Stripe payment (Checkout webhook / verified
+  // return), never fabricated. `source` records how access was granted
+  // ('stripe' for a paid Checkout, 'free' for a zero-price course). The Stripe
+  // Checkout Session id is stored for traceability/audit. The UNIQUE constraint
+  // on (user_id, course_id) makes grants idempotent — a duplicate purchase or a
+  // webhook delivered twice can never create a second row or double-charge.
+  `CREATE TABLE IF NOT EXISTS "entitlement" (
+    "id" TEXT PRIMARY KEY,
+    "user_id" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+    "course_id" TEXT NOT NULL REFERENCES "course"("id") ON DELETE CASCADE,
+    "source" TEXT NOT NULL DEFAULT 'stripe',
+    "stripe_session_id" TEXT,
+    "created_at" TEXT NOT NULL,
+    UNIQUE ("user_id", "course_id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "idx_entitlement_user" ON "entitlement" ("user_id")`,
+  `CREATE INDEX IF NOT EXISTS "idx_entitlement_course" ON "entitlement" ("course_id")`,
+
+  // ----- Sprint 5: per-lesson watch progress (resume playback) -----
+
+  // One row per (user, lesson) stores how far — in whole seconds — a viewer has
+  // watched, so the learn screen can resume "続きから". The UNIQUE(user_id,
+  // lesson_id) constraint makes saves idempotent: the progress API UPSERTs with
+  // `ON CONFLICT DO UPDATE`, so the player can post frequently without ever
+  // creating a second row. Deleting the user or the lesson cascades this away.
+  `CREATE TABLE IF NOT EXISTS "lesson_progress" (
+    "id" TEXT PRIMARY KEY,
+    "user_id" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+    "lesson_id" TEXT NOT NULL REFERENCES "lesson"("id") ON DELETE CASCADE,
+    "position_seconds" INTEGER NOT NULL DEFAULT 0,
+    "updated_at" TEXT NOT NULL,
+    UNIQUE ("user_id", "lesson_id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "idx_lesson_progress_user" ON "lesson_progress" ("user_id")`,
+  `CREATE INDEX IF NOT EXISTS "idx_lesson_progress_lesson" ON "lesson_progress" ("lesson_id")`,
 ];
 
 try {

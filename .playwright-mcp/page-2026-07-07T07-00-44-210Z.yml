@@ -1,0 +1,30 @@
+- generic [active] [ref=f14e1]:
+  - banner [ref=f14e2]:
+    - generic [ref=f14e3]:
+      - link "動画講座プラットフォーム" [ref=f14e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f14e6]: 動画講座プラットフォーム
+      - navigation [ref=f14e7]:
+        - link "講座一覧" [ref=f14e8] [cursor=pointer]:
+          - /url: /courses
+        - link "管理画面" [ref=f14e9] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f14e10]: 管理画面
+        - generic [ref=f14e13]: Admin User
+        - button "ログアウト" [ref=f14e14] [cursor=pointer]
+  - main [ref=f14e15]:
+    - generic [ref=f14e16]:
+      - navigation "パンくず" [ref=f14e17]:
+        - link "講座カタログ" [ref=f14e18] [cursor=pointer]:
+          - /url: /courses
+        - generic [ref=f14e19]: /
+        - link "TypeScript 完全入門 改訂版" [ref=f14e20] [cursor=pointer]:
+          - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe
+        - generic [ref=f14e21]: /
+        - generic [ref=f14e22]: ご購入完了
+      - generic [ref=f14e23]:
+        - paragraph [ref=f14e24]: エラー
+        - heading "TypeScript 完全入門 改訂版" [level=1] [ref=f14e25]
+        - alert [ref=f14e26]: 購入状態を確認できませんでした。決済が完了していれば、時間をおいて再度お試しください。問題が続く場合はサポートにお問い合わせください。
+        - link "講座ページに戻る" [ref=f14e28] [cursor=pointer]:
+          - /url: /courses/e75f98c3-93b6-4eaa-9808-77162e119ffe

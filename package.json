@@ -19,7 +19,8 @@
     "kysely": "^0.27.6",
     "next": "^15.3.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "stripe": "^22.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

@@ -1,0 +1,81 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "動画講座プラットフォーム" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e6]: 動画講座プラットフォーム
+      - navigation [ref=f4e7]:
+        - link "管理画面" [ref=f4e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f4e9]: 管理画面
+        - generic [ref=f4e12]: Admin User
+        - button "ログアウト" [ref=f4e13] [cursor=pointer]
+  - main [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - navigation "パンくず" [ref=f4e16]:
+        - link "コース一覧" [ref=f4e17] [cursor=pointer]:
+          - /url: /admin/courses
+        - generic [ref=f4e18]: /
+        - generic [ref=f4e19]: TypeScript 完全入門 改訂版
+      - generic [ref=f4e20]:
+        - generic [ref=f4e21]:
+          - paragraph [ref=f4e22]: コース編集
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=f4e23]
+          - generic [ref=f4e24]:
+            - generic [ref=f4e25]: 非公開
+            - generic [ref=f4e26]: ¥4,500
+        - generic [ref=f4e27]:
+          - button "公開する" [ref=f4e29] [cursor=pointer]
+          - button "コースを削除" [ref=f4e31] [cursor=pointer]
+      - generic [ref=f4e32]:
+        - generic [ref=f4e33]:
+          - heading "コース情報" [level=2] [ref=f4e34]
+          - generic [ref=f4e35]:
+            - generic [ref=f4e36]:
+              - generic [ref=f4e37]:
+                - text: タイトル
+                - generic [ref=f4e38]: 必須
+              - textbox "タイトル 必須" [ref=f4e39]:
+                - /placeholder: "例: はじめての TypeScript"
+                - text: TypeScript 完全入門 改訂版
+            - generic [ref=f4e40]:
+              - generic [ref=f4e41]: 説明
+              - textbox "説明" [ref=f4e42]:
+                - /placeholder: このコースで学べる内容を記述します。
+                - text: 改訂された説明文です。
+            - generic [ref=f4e43]:
+              - generic [ref=f4e44]:
+                - text: 価格 (JPY)
+                - generic [ref=f4e45]: 必須
+              - generic [ref=f4e46]:
+                - generic [ref=f4e47]: ¥
+                - textbox "価格 (JPY) 必須" [ref=f4e48]:
+                  - /placeholder: "3000"
+                  - text: "4500"
+              - paragraph [ref=f4e49]: 0以上の半角数字（整数）。無料の場合は 0。
+            - generic [ref=f4e51] [cursor=pointer]:
+              - checkbox "公開する（受講者向けの一覧に表示）" [ref=f4e52]
+              - generic [ref=f4e53]: 公開する（受講者向けの一覧に表示）
+            - button "変更を保存" [ref=f4e55] [cursor=pointer]
+        - generic [ref=f4e56]:
+          - generic [ref=f4e57]:
+            - heading "カリキュラム" [level=2] [ref=f4e58]
+            - generic [ref=f4e59]: 1 セクション
+          - generic [ref=f4e62]:
+            - textbox "新しいセクション名" [ref=f4e63]
+            - button "セクション追加" [ref=f4e64] [cursor=pointer]
+          - list [ref=f4e65]:
+            - listitem [ref=f4e66]:
+              - generic [ref=f4e67]:
+                - generic [ref=f4e68]: "01"
+                - generic [ref=f4e71]:
+                  - textbox "セクション名" [ref=f4e72]: "第1章: はじめに"
+                  - button "名称を保存" [ref=f4e73] [cursor=pointer]
+                - generic [ref=f4e74]:
+                  - button "セクションを上へ" [disabled] [ref=f4e76]: ↑
+                  - button "セクションを下へ" [disabled] [ref=f4e78]: ↓
+                  - button "セクションを削除" [ref=f4e80] [cursor=pointer]: ✕
+              - paragraph [ref=f4e81]: レッスンがありません。
+              - generic [ref=f4e84]:
+                - textbox "新しいレッスンのタイトル" [ref=f4e85]
+                - button "レッスン追加" [ref=f4e86] [cursor=pointer]

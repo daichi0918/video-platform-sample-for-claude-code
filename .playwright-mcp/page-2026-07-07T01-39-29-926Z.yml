@@ -1,0 +1,138 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "動画講座プラットフォーム" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f4e6]: 動画講座プラットフォーム
+      - navigation [ref=f4e7]:
+        - link "管理画面" [ref=f4e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f4e9]: 管理画面
+        - generic [ref=f4e12]: Admin User
+        - button "ログアウト" [ref=f4e13] [cursor=pointer]
+  - main [ref=f4e14]:
+    - generic [ref=f4e15]:
+      - navigation "パンくず" [ref=f4e16]:
+        - link "コース一覧" [ref=f4e17] [cursor=pointer]:
+          - /url: /admin/courses
+        - generic [ref=f4e18]: /
+        - generic [ref=f4e19]: TypeScript 完全入門 改訂版
+      - generic [ref=f4e20]:
+        - generic [ref=f4e21]:
+          - paragraph [ref=f4e22]: コース編集
+          - heading "TypeScript 完全入門 改訂版" [level=1] [ref=f4e23]
+          - generic [ref=f4e24]:
+            - generic [ref=f4e25]: 非公開
+            - generic [ref=f4e26]: ¥4,500
+        - generic [ref=f4e27]:
+          - button "公開する" [ref=f4e29] [cursor=pointer]
+          - button "コースを削除" [ref=f4e31] [cursor=pointer]
+      - generic [ref=f4e32]:
+        - generic [ref=f4e33]:
+          - heading "コース情報" [level=2] [ref=f4e34]
+          - generic [ref=f4e35]:
+            - generic [ref=f4e36]:
+              - generic [ref=f4e37]:
+                - text: タイトル
+                - generic [ref=f4e38]: 必須
+              - textbox "タイトル 必須" [ref=f4e39]:
+                - /placeholder: "例: はじめての TypeScript"
+                - text: TypeScript 完全入門 改訂版
+            - generic [ref=f4e40]:
+              - generic [ref=f4e41]: 説明
+              - textbox "説明" [ref=f4e42]:
+                - /placeholder: このコースで学べる内容を記述します。
+                - text: 改訂された説明文です。
+            - generic [ref=f4e43]:
+              - generic [ref=f4e44]:
+                - text: 価格 (JPY)
+                - generic [ref=f4e45]: 必須
+              - generic [ref=f4e46]:
+                - generic [ref=f4e47]: ¥
+                - textbox "価格 (JPY) 必須" [ref=f4e48]:
+                  - /placeholder: "3000"
+                  - text: "4500"
+              - paragraph [ref=f4e49]: 0以上の半角数字（整数）。無料の場合は 0。
+            - generic [ref=f4e51] [cursor=pointer]:
+              - checkbox "公開する（受講者向けの一覧に表示）" [ref=f4e52]
+              - generic [ref=f4e53]: 公開する（受講者向けの一覧に表示）
+            - button "変更を保存" [ref=f4e55] [cursor=pointer]
+        - generic [ref=f4e56]:
+          - generic [ref=f4e57]:
+            - heading "カリキュラム" [level=2] [ref=f4e58]
+            - generic [ref=f4e59]: 1 セクション
+          - generic [ref=f4e62]:
+            - textbox "新しいセクション名" [ref=f4e63]
+            - button "セクション追加" [ref=f4e64] [cursor=pointer]
+          - list [ref=f4e65]:
+            - listitem [ref=f4e66]:
+              - generic [ref=f4e67]:
+                - generic [ref=f4e68]: "01"
+                - generic [ref=f4e71]:
+                  - textbox "セクション名" [ref=f4e72]: "第1章: はじめに"
+                  - button "名称を保存" [ref=f4e73] [cursor=pointer]
+                - generic [ref=f4e74]:
+                  - button "セクションを上へ" [disabled] [ref=f4e76]: ↑
+                  - button "セクションを下へ" [disabled] [ref=f4e78]: ↓
+                  - button "セクションを削除" [ref=f4e80] [cursor=pointer]: ✕
+              - list [ref=f4e97]:
+                - listitem [ref=f4e98]:
+                  - generic [ref=f4e99]:
+                    - generic [ref=f4e100]: "1.1"
+                    - generic [ref=f4e103]:
+                      - textbox "レッスンタイトル" [ref=f4e104]: "レッスンA: 環境構築"
+                      - button "タイトル保存" [ref=f4e105] [cursor=pointer]
+                    - generic [ref=f4e106]:
+                      - button "レッスンを上へ" [disabled] [ref=f4e108]: ↑
+                      - button "レッスンを下へ" [ref=f4e110] [cursor=pointer]: ↓
+                      - button "レッスンを削除" [ref=f4e112] [cursor=pointer]: ✕
+                  - generic [ref=f4e113]:
+                    - generic [ref=f4e114]: 有料
+                    - generic [ref=f4e115]: 未アップロード
+                    - button "無料プレビューに指定" [ref=f4e117] [cursor=pointer]
+                  - generic [ref=f4e118]:
+                    - note [ref=f4e119]:
+                      - text: bunny.net（Stream）が未設定です。
+                      - code [ref=f4e120]: BUNNY_STREAM_LIBRARY_ID
+                      - text: /
+                      - code [ref=f4e121]: BUNNY_STREAM_API_KEY
+                      - text: /
+                      - code [ref=f4e122]: BUNNY_STREAM_CDN_HOSTNAME
+                      - text: を設定するとアップロードと再生が有効になります。
+                    - generic [ref=f4e124]: 未アップロード
+                    - generic [ref=f4e125]:
+                      - button "Choose File" [ref=f4e126] [cursor=pointer]
+                      - button "動画をアップロード" [ref=f4e127] [cursor=pointer]
+                - listitem [ref=f4e128]:
+                  - generic [ref=f4e129]:
+                    - generic [ref=f4e130]: "1.2"
+                    - generic [ref=f4e133]:
+                      - textbox "レッスンタイトル" [ref=f4e134]: "レッスンB: 変数と型"
+                      - button "タイトル保存" [ref=f4e135] [cursor=pointer]
+                    - generic [ref=f4e136]:
+                      - button "レッスンを上へ" [ref=f4e138] [cursor=pointer]: ↑
+                      - button "レッスンを下へ" [disabled] [ref=f4e140]: ↓
+                      - button "レッスンを削除" [ref=f4e142] [cursor=pointer]: ✕
+                  - generic [ref=f4e143]:
+                    - generic [ref=f4e144]: 有料
+                    - generic [ref=f4e145]: 未アップロード
+                    - button "無料プレビューに指定" [ref=f4e147] [cursor=pointer]
+                  - generic [ref=f4e148]:
+                    - note [ref=f4e149]:
+                      - text: bunny.net（Stream）が未設定です。
+                      - code [ref=f4e150]: BUNNY_STREAM_LIBRARY_ID
+                      - text: /
+                      - code [ref=f4e151]: BUNNY_STREAM_API_KEY
+                      - text: /
+                      - code [ref=f4e152]: BUNNY_STREAM_CDN_HOSTNAME
+                      - text: を設定するとアップロードと再生が有効になります。
+                    - generic [ref=f4e154]: 未アップロード
+                    - generic [ref=f4e155]:
+                      - button "Choose File" [ref=f4e156] [cursor=pointer]
+                      - button "動画をアップロード" [ref=f4e157] [cursor=pointer]
+              - generic [ref=f4e84]:
+                - textbox "新しいレッスンのタイトル" [ref=f4e85]
+                - button "レッスン追加" [ref=f4e86] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f4e92] [cursor=pointer]:
+    - img [ref=f4e93]
+  - alert [ref=f4e96]

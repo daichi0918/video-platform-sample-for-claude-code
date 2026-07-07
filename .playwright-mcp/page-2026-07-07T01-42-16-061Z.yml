@@ -1,0 +1,47 @@
+- generic [active] [ref=f8e1]:
+  - banner [ref=f8e2]:
+    - generic [ref=f8e3]:
+      - link "動画講座プラットフォーム" [ref=f8e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e6]: 動画講座プラットフォーム
+      - navigation [ref=f8e7]:
+        - link "管理画面" [ref=f8e8] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=f8e9]: 管理画面
+        - generic [ref=f8e12]: Admin User
+        - button "ログアウト" [ref=f8e13] [cursor=pointer]
+  - main [ref=f8e14]:
+    - generic [ref=f8e15]:
+      - navigation "パンくず" [ref=f8e16]:
+        - link "コース一覧" [ref=f8e17] [cursor=pointer]:
+          - /url: /admin/courses
+        - generic [ref=f8e18]: /
+        - generic [ref=f8e19]: 新規コース
+      - generic [ref=f8e20]:
+        - paragraph [ref=f8e21]: コース管理
+        - heading "新規コース作成" [level=1] [ref=f8e22]
+        - paragraph [ref=f8e23]: タイトル・説明・価格・公開状態を入力してコースを作成します。
+      - generic [ref=f8e25]:
+        - generic [ref=f8e26]:
+          - generic [ref=f8e27]:
+            - text: タイトル
+            - generic [ref=f8e28]: 必須
+          - textbox "タイトル 必須" [ref=f8e29]:
+            - /placeholder: "例: はじめての TypeScript"
+        - generic [ref=f8e30]:
+          - generic [ref=f8e31]: 説明
+          - textbox "説明" [ref=f8e32]:
+            - /placeholder: このコースで学べる内容を記述します。
+        - generic [ref=f8e33]:
+          - generic [ref=f8e34]:
+            - text: 価格 (JPY)
+            - generic [ref=f8e35]: 必須
+          - generic [ref=f8e36]:
+            - generic [ref=f8e37]: ¥
+            - textbox "価格 (JPY) 必須" [ref=f8e38]:
+              - /placeholder: "3000"
+          - paragraph [ref=f8e39]: 0以上の半角数字（整数）。無料の場合は 0。
+        - generic [ref=f8e41] [cursor=pointer]:
+          - checkbox "公開する（受講者向けの一覧に表示）" [ref=f8e42]
+          - generic [ref=f8e43]: 公開する（受講者向けの一覧に表示）
+        - button "コースを作成" [ref=f8e45] [cursor=pointer]
